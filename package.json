@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint:eslint": "next lint"
   },
   "dependencies": {
     "@vercel/og": "^0.6.2",
@@ -23,6 +27,8 @@
     "@types/react-dom": "^18",
     "eslint": "^8",
     "eslint-config-next": "15.5.29",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "postcss": "^8.5.23",
     "prettier": "^3.3.2",
     "prettier-plugin-tailwindcss": "^0.6.5",

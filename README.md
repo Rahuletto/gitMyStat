@@ -154,3 +154,20 @@ themename: {
 - Push it, Do a pull request.
 
 It's that simple.
+
+---
+
+## Development tooling
+
+Linting and formatting are handled by [Oxlint](https://oxc.rs/docs/guide/usage/linter.html)
+and [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html).
+
+- `npm run lint` — lint with Oxlint
+- `npm run lint:fix` — apply Oxlint's safe fixes
+- `npm run format` — format with Oxfmt
+- `npm run format:check` — check formatting without writing files
+- `npm run lint:eslint` — keep the previous Next.js ESLint check available
+
+The existing `.eslintrc.json` and `.prettierrc` are left in place: the legacy
+ESLint script still references them. `.oxfmtrc.json` mirrors Prettier's width and
+quote settings from `.prettierrc` so the two tools do not fight over style.
