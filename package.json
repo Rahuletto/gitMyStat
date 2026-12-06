@@ -15,7 +15,7 @@
     "react-colorful": "^5.6.1",
     "react-dom": "18.3.1",
     "react-icons": "^5.2.1",
-    "satori": "^0.10.13"
+    "satori": "^0.33.5"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -33,6 +33,7 @@
     "glob@>=10.2.0": "10.5.0",
     "js-yaml": "4.3.2",
     "nanoid": "3.3.18",
-    "postcss": "$postcss"
+    "postcss": "$postcss",
+    "satori": "$satori"
   }
 }
