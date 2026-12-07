@@ -6,6 +6,19 @@ import { getData } from "@/helpers/getData";
 import { ThemeData } from "@/types/Theme";
 import Error from "../Error";
 
+// Shape returned by the GitHub GraphQL repositories query. Makes the
+// response type explicit so both npm and bun resolution type-check the same.
+type RepoListResponse = {
+  data: {
+    user?: {
+      repositories?: {
+        edges: Array<{ node: { name: string; url: string } }>;
+      };
+    };
+  };
+  errors?: Array<{ message: string; type: string }>;
+};
+
 // /recent?username=rahuletto
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -22,7 +35,7 @@ export async function GET(request: Request) {
     padding: padding ?? 24,
   };
   try {
-    const rawdata = await RepoList(user || "rahuletto");
+    const rawdata = (await RepoList(user || "rahuletto")) as RepoListResponse;
 
     if(!rawdata.data.user?.repositories) {
       const image = await generateSvg(

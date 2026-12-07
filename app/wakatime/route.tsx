@@ -37,6 +37,7 @@ export async function GET(request: Request) {
     if (
       !rawdata ||
       rawdata.error ||
+      !("data" in rawdata) ||
       !rawdata.data ||
       !rawdata.data.languages ||
       !Array.isArray(rawdata.data.languages) ||
@@ -46,10 +47,10 @@ export async function GET(request: Request) {
         data = {
           user: "rahuletto",
           languages: [
-            { name: "TypeScript", total_seconds: 36000, percent: 45, digital: "10:00", text: "10 hrs", hours: 10, minutes: 0 },
-            { name: "JavaScript", total_seconds: 24000, percent: 30, digital: "06:40", text: "6 hrs 40 mins", hours: 6, minutes: 40 },
-            { name: "CSS", total_seconds: 12000, percent: 15, digital: "03:20", text: "3 hrs 20 mins", hours: 3, minutes: 20 },
-            { name: "HTML", total_seconds: 8000, percent: 10, digital: "02:13", text: "2 hrs 13 mins", hours: 2, minutes: 13 },
+            { name: "TypeScript", total_seconds: 36000, percent: 45, decimal: "10.0", digital: "10:00", text: "10 hrs", hours: 10, minutes: 0 },
+            { name: "JavaScript", total_seconds: 24000, percent: 30, decimal: "6.7", digital: "06:40", text: "6 hrs 40 mins", hours: 6, minutes: 40 },
+            { name: "CSS", total_seconds: 12000, percent: 15, decimal: "3.3", digital: "03:20", text: "3 hrs 20 mins", hours: 3, minutes: 20 },
+            { name: "HTML", total_seconds: 8000, percent: 10, decimal: "2.2", digital: "02:13", text: "2 hrs 13 mins", hours: 2, minutes: 13 },
           ],
         };
       } else {

@@ -1,0 +1,2 @@
+# Copy to .dev.vars and fill locally (gitignored). Never commit values.
+GITHUB_TOKEN=
