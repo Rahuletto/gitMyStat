@@ -15,8 +15,17 @@ const HEATMAP_NOT_FOUND = "HEATMAP_NOT_FOUND";
 async function handleGet(request: Request) {
   const { searchParams } = new URL(request.url);
 
-  const { user, color, accent, background, border, radius, padding, tip } =
-    getData(searchParams);
+  const {
+    user,
+    color,
+    accent,
+    background,
+    border,
+    radius,
+    padding,
+    tip,
+    theme: themeName,
+  } = getData(searchParams);
 
   const hasLayout = searchParams.has("layout");
   const layoutParam = hasLayout ? searchParams.get("layout") : "normal";
@@ -33,6 +42,13 @@ async function handleGet(request: Request) {
     padding: padding ?? 24,
     tip: tip ?? "#F6C655",
   };
+
+  // The bundled dark theme sets tip === border, which flattened the ramp to
+  // grey. Supply the intended gold default only when no tip was requested.
+  const cardTheme: ThemeData =
+    !searchParams.has("tip") && themeName === "dark"
+      ? { ...theme, tip: "#F6C655" }
+      : theme;
 
   try {
     const rawdata = await getHeatmap(user || "rahuletto");
@@ -69,9 +85,9 @@ async function handleGet(request: Request) {
 
     const data = calculateHeatmap(rawdata);
 
-    const image = await generateSvg(HeatmapCard(data, theme, layout), {
+    const image = await generateSvg(HeatmapCard(data, cardTheme, layout), {
       width: 480,
-      height: layout === "compact" ? 150 : 200,
+      height: layout === "compact" ? 140 : 148,
     });
 
     return Send(image, { delay: 0.1 });

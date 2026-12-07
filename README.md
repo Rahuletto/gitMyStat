@@ -186,7 +186,7 @@ Pull request reviews, PRs opened, issues and repositories reviewed.
 
 ### Heatmap
 
-A theme-colored contribution calendar built from your last year of activity.
+A theme-colored contribution calendar built from your last year of activity. Canvas: 480x148 (normal) / 480x140 (compact). Its 5-step palette is derived from the theme tokens (`color`/`accent`/`background`/`border`/`tip`) — no fixed GitHub green — and the dark theme defaults `tip` to gold `#F6C655` when no explicit `tip` param is given.
 
 ```
 ![heatmap](https://gitmystat.vercel.app/heatmap?username=rahuletto)
