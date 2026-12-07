@@ -167,6 +167,111 @@ export default function Config() {
             />
           </div>
         </div>
+
+        <div className="flex flex-col gap-4 w-full">
+          <h4 className="text-left text-3xl font-bold">Streak</h4>
+          <div className="grid w-full gap-12 rounded-xl"
+            style={{
+              gridTemplateColumns: "repeat(auto-fill, minmax(24rem, 1fr))",
+              gridTemplateRows: "min-content",
+            }}>
+            <Card
+              url="/streak?username=rahuletto"
+              text="/streak?username=rahuletto"
+              width={285}
+            />
+            <Card
+              url="/streak?username=rahuletto&layout=compact"
+              text="/streak?username=rahuletto&layout=compact"
+              width={285}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 w-full">
+          <h4 className="text-left text-3xl font-bold">Tenure</h4>
+          <div className="grid w-full gap-12 rounded-xl"
+            style={{
+              gridTemplateColumns: "repeat(auto-fill, minmax(24rem, 1fr))",
+              gridTemplateRows: "min-content",
+            }}>
+            <Card
+              url="/tenure?username=rahuletto"
+              text="/tenure?username=rahuletto"
+              width={340}
+            />
+            <Card
+              url="/tenure?username=rahuletto&layout=compact"
+              text="/tenure?username=rahuletto&layout=compact"
+              width={340}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 w-full">
+          <h4 className="text-left text-3xl font-bold">Top Repos</h4>
+          <div className="grid w-full gap-12 rounded-xl"
+            style={{
+              gridTemplateColumns: "repeat(auto-fill, minmax(24rem, 1fr))",
+              gridTemplateRows: "min-content",
+            }}>
+            <Card
+              url="/top-repos?username=rahuletto"
+              text="/top-repos?username=rahuletto"
+              width={400}
+            />
+            <Card
+              url="/top-repos?username=rahuletto&layout=compact"
+              text="/top-repos?username=rahuletto&layout=compact"
+              width={400}
+            />
+            <Card
+              url="/top-repos?username=rahuletto&layout=bar"
+              text="/top-repos?username=rahuletto&layout=bar"
+              width={400}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 w-full">
+          <h4 className="text-left text-3xl font-bold">Reviews</h4>
+          <div className="grid w-full gap-12 rounded-xl"
+            style={{
+              gridTemplateColumns: "repeat(auto-fill, minmax(24rem, 1fr))",
+              gridTemplateRows: "min-content",
+            }}>
+            <Card
+              url="/reviews?username=rahuletto"
+              text="/reviews?username=rahuletto"
+              width={300}
+            />
+            <Card
+              url="/reviews?username=rahuletto&layout=compact"
+              text="/reviews?username=rahuletto&layout=compact"
+              width={300}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 w-full">
+          <h4 className="text-left text-3xl font-bold">Heatmap</h4>
+          <div className="grid w-full gap-12 rounded-xl"
+            style={{
+              gridTemplateColumns: "repeat(auto-fill, minmax(24rem, 1fr))",
+              gridTemplateRows: "min-content",
+            }}>
+            <Card
+              url="/heatmap?username=rahuletto"
+              text="/heatmap?username=rahuletto"
+              width={(device == 'mobile' ? 320 : 480)}
+            />
+            <Card
+              url="/heatmap?username=rahuletto&layout=compact"
+              text="/heatmap?username=rahuletto&layout=compact"
+              width={(device == 'mobile' ? 320 : 480)}
+            />
+          </div>
+        </div>
       </section>
     </>
   );

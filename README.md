@@ -23,6 +23,11 @@
   - [Top languages](#top-languages)
   - [Wakatime](#wakatime)
   - [Views](#views)
+  - [Streak](#streak)
+  - [Tenure](#tenure)
+  - [Top repos](#top-repos)
+  - [Reviews](#reviews)
+  - [Heatmap](#heatmap)
 
 - [Themes](https://gitmystat.vercel.app#themes)
 
@@ -36,6 +41,7 @@ All cards are built equally. Which means these apply to every card possible
 | ---------- | --------------------------------- | ------- |
 | `username` | The username to get the data from |         |
 | `theme`    | The theme to apply on the cards   | dark    |
+| `layout`   | Variant selector on cards that declare layouts (`normal`, `compact`, `bar`); unknown values fall back to `normal` | normal |
 
 ### Customizations
 
@@ -103,6 +109,18 @@ Parameters specific to the `/views` badge:
 >
 > Example: `https://gitmystat.vercel.app/user?username=rahuletto&showViews=true`
 
+### Layout Parameters
+
+The five new cards accept a `layout` parameter. Omit it (or pass any unknown value) for the `normal` variant.
+
+| Endpoint | Card | Supported layouts |
+| -------- | ---- | ----------------- |
+| `/streak` | Streak | `normal`, `compact` |
+| `/tenure` | Tenure | `normal`, `compact` |
+| `/top-repos` | Top Repos | `normal`, `compact`, `bar` |
+| `/reviews` | Reviews | `normal`, `compact` |
+| `/heatmap` | Heatmap | `normal`, `compact` |
+
 ---
 
 ## Cards
@@ -112,9 +130,70 @@ Parameters specific to the `/views` badge:
 - [Top languages](https://gitmystat.vercel.app#config)
 - [Wakatime](https://gitmystat.vercel.app#config)
 - [Views](https://gitmystat.vercel.app#config)
+- [Streak](https://gitmystat.vercel.app#config)
+- [Tenure](https://gitmystat.vercel.app#config)
+- [Top Repos](https://gitmystat.vercel.app#config)
+- [Reviews](https://gitmystat.vercel.app#config)
+- [Heatmap](https://gitmystat.vercel.app#config)
 
 > [!WARNING]
 > For wakatime, We are using WakaTime api, which only displays for profiles that are public. Make sure the `Display code time publicly` and `Display languages, editors, os, categories publicly` are enabled.
+
+### Streak
+
+Current and longest contribution streak, total contributions and active days.
+
+```
+![streak](https://gitmystat.vercel.app/streak?username=rahuletto)
+![streak compact](https://gitmystat.vercel.app/streak?username=rahuletto&layout=compact)
+```
+
+![streak](https://gitmystat.vercel.app/streak?username=rahuletto)
+
+### Tenure
+
+Years on GitHub, join year, public repos and total contributions.
+
+```
+![tenure](https://gitmystat.vercel.app/tenure?username=rahuletto)
+![tenure compact](https://gitmystat.vercel.app/tenure?username=rahuletto&layout=compact)
+```
+
+![tenure](https://gitmystat.vercel.app/tenure?username=rahuletto)
+
+### Top Repos
+
+Up to five most starred repositories, with stars and forks.
+
+```
+![top repos](https://gitmystat.vercel.app/top-repos?username=rahuletto)
+![top repos compact](https://gitmystat.vercel.app/top-repos?username=rahuletto&layout=compact)
+![top repos bar](https://gitmystat.vercel.app/top-repos?username=rahuletto&layout=bar)
+```
+
+![top repos](https://gitmystat.vercel.app/top-repos?username=rahuletto)
+
+### Reviews
+
+Pull request reviews, PRs opened, issues and repositories reviewed.
+
+```
+![reviews](https://gitmystat.vercel.app/reviews?username=rahuletto)
+![reviews compact](https://gitmystat.vercel.app/reviews?username=rahuletto&layout=compact)
+```
+
+![reviews](https://gitmystat.vercel.app/reviews?username=rahuletto)
+
+### Heatmap
+
+A theme-colored contribution calendar built from your last year of activity.
+
+```
+![heatmap](https://gitmystat.vercel.app/heatmap?username=rahuletto)
+![heatmap compact](https://gitmystat.vercel.app/heatmap?username=rahuletto&layout=compact)
+```
+
+![heatmap](https://gitmystat.vercel.app/heatmap?username=rahuletto)
 
 ---
 

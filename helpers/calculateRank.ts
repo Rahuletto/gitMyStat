@@ -73,7 +73,7 @@ export function parseGitHubData(data: RawUserData): UserStats {
   const stats: UserStats = {
     commits: contributions.contributionCalendar.totalContributions,
     pullRequests: userData.pullRequests.totalCount,
-    reviews: contributions.totalCommitContributions,
+    reviews: contributions.totalPullRequestReviewContributions,
     issues: userData.issues.totalCount,
     stars,
     followers,

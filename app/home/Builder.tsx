@@ -4,11 +4,19 @@ import { ThemeType } from "@/types/Theme";
 import { useEffect, useRef, useState } from "react";
 import { HexColorInput, HexAlphaColorPicker } from "react-colorful";
 
+const NEW_CARDS = ["streak", "tenure", "top-repos", "reviews", "heatmap"];
+
+function cardLabel(card: string): string {
+  if (card === "top-repos") return "Top Repos";
+  return card.charAt(0).toUpperCase() + card.slice(1);
+}
+
 export default function Builder() {
   const userInput = useRef<HTMLInputElement>(null);
   const [url, setUrl] = useState("");
   const [theme, setTheme] = useState("");
   const [layout, setLayout] = useState("default");
+  const [newLayout, setNewLayout] = useState("normal");
   const [username, setUsername] = useState("");
   const [repo, setRepo] = useState("");
   const [card, setCard] = useState("");
@@ -84,6 +92,9 @@ export default function Builder() {
 
   useEffect(() => {
     setUrl("");
+    if (NEW_CARDS.includes(card)) {
+      setNewLayout("normal");
+    }
   }, [card]);
 
   function generate() {
@@ -95,7 +106,14 @@ export default function Builder() {
           theme,
           username,
           repo,
-          layout: card == "top" || card == "wakatime" ? layout : "",
+          layout:
+            card == "top" || card == "wakatime"
+              ? layout
+              : NEW_CARDS.includes(card)
+                ? newLayout === "normal"
+                  ? ""
+                  : newLayout
+                : "",
           viewsLabel,
           viewsSize,
           viewsNobg,
@@ -161,6 +179,36 @@ export default function Builder() {
         >
           Views
         </button>
+        <button
+          className={`${btnStyle} ${card === "streak" && "bg-paper-border text-paper-color dark:bg-moonlight-color dark:text-moonlight-background"}`}
+          onClick={() => setCard("streak")}
+        >
+          Streak
+        </button>
+        <button
+          className={`${btnStyle} ${card === "tenure" && "bg-paper-border text-paper-color dark:bg-moonlight-color dark:text-moonlight-background"}`}
+          onClick={() => setCard("tenure")}
+        >
+          Tenure
+        </button>
+        <button
+          className={`${btnStyle} ${card === "top-repos" && "bg-paper-border text-paper-color dark:bg-moonlight-color dark:text-moonlight-background"}`}
+          onClick={() => setCard("top-repos")}
+        >
+          Top Repos
+        </button>
+        <button
+          className={`${btnStyle} ${card === "reviews" && "bg-paper-border text-paper-color dark:bg-moonlight-color dark:text-moonlight-background"}`}
+          onClick={() => setCard("reviews")}
+        >
+          Reviews
+        </button>
+        <button
+          className={`${btnStyle} ${card === "heatmap" && "bg-paper-border text-paper-color dark:bg-moonlight-color dark:text-moonlight-background"}`}
+          onClick={() => setCard("heatmap")}
+        >
+          Heatmap
+        </button>
       </div>
 
       {card ? (
@@ -169,7 +217,7 @@ export default function Builder() {
         >
           <div className="flex w-full flex-col items-start justify-start gap-8">
             <h2 className="text-left text-4xl font-bold">
-              {card.charAt(0).toUpperCase() + card.slice(1)}
+              {cardLabel(card)}
             </h2>
             <details open>
               <summary>Parameters</summary>
@@ -232,6 +280,24 @@ export default function Builder() {
                       <option value="default" selected>
                         default
                       </option>
+                    </select>
+                  </div>
+                )}
+
+                {NEW_CARDS.includes(card) && (
+                  <div className="flex flex-col items-start justify-start gap-2">
+                    <label>layout</label>
+                    <select
+                      required
+                      value={newLayout}
+                      onChange={(e) => setNewLayout(e.target.value)}
+                      className="appearance-none rounded-xl border-paper-border px-4 py-2 text-lg text-paper-color dark:bg-moonlight-background dark:text-moonlight-accent"
+                    >
+                      <option value="normal">normal</option>
+                      <option value="compact">compact</option>
+                      {card === "top-repos" && (
+                        <option value="bar">bar</option>
+                      )}
                     </select>
                   </div>
                 )}
