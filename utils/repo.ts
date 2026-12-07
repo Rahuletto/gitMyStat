@@ -6,6 +6,7 @@ export default async function RepoData(user: string, repo: string) {
     headers: {
       "Content-Type": "application/json",
       "Cache-Control": "private; stale-while-revalidate=3600",
+      "User-Agent": "gitMyStat/1.0 (Rahuletto/gitMyStat)",
       Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
     },
     body: JSON.stringify({

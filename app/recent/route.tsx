@@ -1,6 +1,7 @@
 import RepoList from "@/utils/repositories";
 import Recents from "./Recents";
 import generateSvg from "@/helpers/generateSvg";
+import { withSvgCache } from "@/helpers/svgCache";
 import Send from "@/helpers/send";
 import { getData } from "@/helpers/getData";
 import { ThemeData } from "@/types/Theme";
@@ -20,7 +21,7 @@ type RepoListResponse = {
 };
 
 // /recent?username=rahuletto
-export async function GET(request: Request) {
+async function handleGet(request: Request) {
   const { searchParams } = new URL(request.url);
   const { user, color, accent, background, border, radius, padding } =
     getData(searchParams);
@@ -102,3 +103,8 @@ export async function GET(request: Request) {
 }
 
 export const runtime = "edge";
+
+export async function GET(request: Request) {
+  return withSvgCache(request, handleGet);
+}
+

@@ -1,4 +1,5 @@
 import generateSvg from "@/helpers/generateSvg";
+import { withSvgCache } from "@/helpers/svgCache";
 import Send from "@/helpers/send";
 import { getData } from "@/helpers/getData";
 import CompactWaka from "./Compact";
@@ -9,7 +10,7 @@ import Wakatime from "@/utils/wakatime";
 import { WakaData } from "@/types/Waka";
 import BarWaka from "./Bar";
 
-export async function GET(request: Request) {
+async function handleGet(request: Request) {
   const { searchParams } = new URL(request.url);
 
   const hasLayout = searchParams.has("layout");
@@ -124,3 +125,8 @@ export async function GET(request: Request) {
 }
 
 export const runtime = "edge";
+
+export async function GET(request: Request) {
+  return withSvgCache(request, handleGet);
+}
+

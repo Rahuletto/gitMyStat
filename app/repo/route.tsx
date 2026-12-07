@@ -1,4 +1,5 @@
 import generateSvg from "@/helpers/generateSvg";
+import { withSvgCache } from "@/helpers/svgCache";
 import Send from "@/helpers/send";
 import { getData } from "@/helpers/getData";
 import RepoComp from "./Repo";
@@ -8,7 +9,7 @@ import { Repo } from "@/types/Repo";
 import Error from "../Error";
 
 // /repo?user=rahuletto&repo=AcademiaPro
-export async function GET(request: Request) {
+async function handleGet(request: Request) {
   const { searchParams } = new URL(request.url);
 
   const { user, color, accent, background, border, radius, padding, tip } =
@@ -95,3 +96,8 @@ export async function GET(request: Request) {
 }
 
 export const runtime = "edge";
+
+export async function GET(request: Request) {
+  return withSvgCache(request, handleGet);
+}
+
