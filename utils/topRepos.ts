@@ -19,7 +19,7 @@ export async function getTopRepos(
   return github<TopReposRaw>(
     `query TopRepos($login: String!) {
       user(login: $login) {
-        repositories(first: 100, orderBy: { field: STARS, direction: DESC }) {
+        repositories(first: 100, orderBy: { field: STARGAZERS, direction: DESC }) {
           nodes {
             name
             stargazerCount
