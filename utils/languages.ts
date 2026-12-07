@@ -6,6 +6,7 @@ export default async function LangData(user: string) {
     method: "POST",
     headers: {
       "Cache-Control": "private; stale-while-revalidate=3600",
+      "User-Agent": "gitMyStat/1.0 (Rahuletto/gitMyStat)",
       "Content-Type": "application/json",
       Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
     },

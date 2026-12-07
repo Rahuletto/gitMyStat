@@ -1,4 +1,5 @@
 import generateSvg from "@/helpers/generateSvg";
+import { withSvgCache } from "@/helpers/svgCache";
 import Send from "@/helpers/send";
 import { getData } from "@/helpers/getData";
 import { ThemeData } from "@/types/Theme";
@@ -9,7 +10,7 @@ import UserComp from "./User";
 import { getViews } from "@/helpers/getViews";
 
 // /user?user=rahuletto
-export async function GET(request: Request) {
+async function handleGet(request: Request) {
   const { searchParams } = new URL(request.url);
 
   const { user, color, accent, background, border, radius, padding, tip } =
@@ -79,3 +80,8 @@ export async function GET(request: Request) {
 }
 
 export const runtime = "edge";
+
+export async function GET(request: Request) {
+  return withSvgCache(request, handleGet);
+}
+

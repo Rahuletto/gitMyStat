@@ -37,3 +37,8 @@ next-env.d.ts
 /dist/
 .vinext/
 .cloudflare/
+
+# cloudflare local secrets
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

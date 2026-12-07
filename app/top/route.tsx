@@ -1,5 +1,6 @@
 import Error from "../Error";
 import generateSvg from "@/helpers/generateSvg";
+import { withSvgCache } from "@/helpers/svgCache";
 import Send from "@/helpers/send";
 import { getData } from "@/helpers/getData";
 import NormalTop from "./Normal";
@@ -13,7 +14,7 @@ import CompactTop from "./Compact";
 // /top?username=rahuletto&layout=normal
 // /top?username=rahuletto&layout=compact
 
-export async function GET(request: Request) {
+async function handleGet(request: Request) {
   const { searchParams } = new URL(request.url);
   const { user, color, accent, background, border, radius, padding } =
     getData(searchParams);
@@ -100,3 +101,8 @@ export async function GET(request: Request) {
 }
 
 export const runtime = "edge";
+
+export async function GET(request: Request) {
+  return withSvgCache(request, handleGet);
+}
+
