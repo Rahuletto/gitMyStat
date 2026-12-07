@@ -10,21 +10,34 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint:eslint": "next lint"
+    "lint:eslint": "next lint",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy",
+    "workers:types": "cf workers types",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@vercel/og": "^0.6.2",
+    "@vinext/cloudflare": "^1.5.0",
     "next": "15.5.29",
-    "react": "18.3.1",
+    "react": "^19.3.1",
     "react-colorful": "^5.6.1",
-    "react-dom": "18.3.1",
+    "react-dom": "^19.3.1",
     "react-icons": "^5.2.1",
-    "satori": "^0.33.5"
+    "react-server-dom-webpack": "^19.3.1",
+    "satori": "^0.33.5",
+    "vinext": "^1.4.7"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.0",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-rsc": "^0.5.41",
+    "cf": "^1.0.0-rc.7",
     "eslint": "^8",
     "eslint-config-next": "15.5.29",
     "oxfmt": "^0.81.0",
@@ -33,7 +46,8 @@
     "prettier": "^3.3.2",
     "prettier-plugin-tailwindcss": "^0.6.5",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5"
+    "typescript": "5.8.3",
+    "vite": "8.3.0"
   },
   "overrides": {
     "fflate": "0.7.5",
@@ -42,5 +56,6 @@
     "nanoid": "3.3.18",
     "postcss": "$postcss",
     "satori": "$satori"
-  }
+  },
+  "type": "module"
 }
