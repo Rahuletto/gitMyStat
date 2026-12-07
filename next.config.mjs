@@ -3,6 +3,14 @@ const nextConfig = {
   compress: true,
   reactStrictMode: true,
   swcMinify: true,
+  images: {
+    dangerouslyAllowSVG: true,
+    localPatterns: [
+      { pathname: "/**", search: "" },
+      { pathname: "/recent" },
+      { pathname: "/repo" },
+    ],
+  },
   webpack: (config, { nextRuntime }) => {
     config.module = config.module || {};
     config.module.rules = config.module.rules || [];
