@@ -52,16 +52,16 @@ export default function HeatmapCard(
   const handle = theme.user ? `@${theme.user}` : "";
   const weeks = normalizeWeeks(data, compact ? 26 : 53);
 
-  // Fixed canvases: keep the 53-week grid at ~371x48 and give the shorter
-  // 26-week grid larger cells. Padding is capped so overrides can never push
-  // the grid or legend past the canvas edge.
+  // Fixed canvases: the 53-week grid fills the card width at cell 7
+  // (423x55) and the shorter 26-week grid uses cell 10 (285x76). Padding is
+  // capped so overrides can never push the grid or legend past the edge.
   const requestedPad =
     typeof theme.padding === "number" && Number.isFinite(theme.padding)
       ? theme.padding
       : 24;
   const pad = Math.max(6, Math.min(requestedPad, compact ? 18 : 22));
   const cardTheme = { ...theme, padding: pad };
-  const cell = compact ? 7 : 6;
+  const cell = compact ? 10 : 7;
   const gap = 1;
   const gridWidth = weeks.length * cell + (weeks.length - 1) * gap;
   const gridGap = compact ? 7 : 8;

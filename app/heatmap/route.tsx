@@ -87,7 +87,7 @@ async function handleGet(request: Request) {
 
     const image = await generateSvg(HeatmapCard(data, cardTheme, layout), {
       width: 480,
-      height: layout === "compact" ? 140 : 148,
+      height: layout === "compact" ? 155 : 148,
     });
 
     return Send(image, { delay: 0.1 });
