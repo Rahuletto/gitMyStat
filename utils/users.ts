@@ -15,6 +15,7 @@ query {
   user(login: "${user}") {
       contributionsCollection {
       totalCommitContributions
+      totalPullRequestReviewContributions
       totalPullRequestContributions
       totalIssueContributions
       contributionCalendar {

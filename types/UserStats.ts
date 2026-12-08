@@ -19,6 +19,7 @@ export interface RawUserData {
 
 interface ContributeCollection {
   totalCommitContributions: number;
+  totalPullRequestReviewContributions: number;
   contributionCalendar: {
     totalContributions: number;
   };
