@@ -12,6 +12,7 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
+      IMAGES: bindings.images(),
       // Runtime-only secret. The value is supplied via `.dev.vars` locally or
       // `wrangler secret put`/dashboard in production; no value is stored here.
       GITHUB_TOKEN: bindings.secret(),
