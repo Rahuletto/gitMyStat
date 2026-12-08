@@ -29,6 +29,7 @@ export default function Builder() {
   const [viewsSamp, setViewsSamp] = useState(false);
   const [viewsIcon, setViewsIcon] = useState<boolean | null>(null);
   const [showViews, setShowViews] = useState(false);
+  const [origin, setOrigin] = useState("");
 
   const handleColorChange = (key: keyof typeof themeColors, value: string) => {
     setThemeColors((prevThemeColors) => ({
@@ -83,6 +84,10 @@ export default function Builder() {
         )
       );
   };
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   useEffect(() => {
     if (theme) {
@@ -398,7 +403,7 @@ export default function Builder() {
             <div className="flex w-full flex-col items-start justify-center gap-4">
               <img src={url} alt={card} />
               <code className="mx-4 select-all break-all rounded-xl border-paper-border px-4 py-2 text-sm text-paper-color lg:text-lg dark:bg-moonlight-background dark:text-moonlight-accent">
-                https://gitmystat.vercel.app{url}
+                {origin}{url}
               </code>
             </div>
           )}
